@@ -6,12 +6,9 @@ AI Focus State Controller is a local full-stack application that simulates a uti
 
 - `backend/` FastAPI server with the AI scoring logic and `POST /analyze`
 - `frontend/` React + Vite + Tailwind client with audio playback and premium dashboard UI
+- `app.py` Streamlit web app for a simple interface
 
 ## Backend Run
-
-.\.venv\Scripts\Activate.ps1
-python -m uvicorn main:app --reload
-
 
 ```bash
 cd backend
@@ -31,20 +28,26 @@ npm run dev
 
 Frontend runs at `http://127.0.0.1:5173`.
 
+## Streamlit App Run
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Streamlit app runs at `http://localhost:8501`.
+
 ## Audio Files
 
-Place these files inside `frontend/public/audio/`:
+The project includes sample audio files in `frontend/public/audio/`. The frontend maps them like this:
 
-- `lofi.mp3`
-- `rain.mp3`
-- `energy.mp3`
-
-The frontend maps them like this:
-
-- `Lo-fi` -> `lofi.mp3`
-- `White Noise` -> `rain.mp3`
-- `Energy` -> `energy.mp3`
+- `Lo-fi` -> Lo-Fi1.mp3 to Lo-Fi5.mp3 (playlist)
+- `White Noise` -> White-Noise.mp3
+- `Chill` -> Chill1.mp3 to Chill4.mp3 (playlist)
+- `Energy` -> Energy1.mp3 to Energy4.mp3 (playlist)
 - `Silence` -> pauses the audio player
+
+You can replace these with your own audio files, ensuring the filenames match the code in `frontend/src/App.jsx`.
 
 ## AI Logic
 
